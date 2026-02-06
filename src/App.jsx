@@ -1,39 +1,12 @@
-import { BrowserRouter } from "react-router-dom";
-import {
-  About,
-  Contact,
-  Experience,
-  Feedbacks,
-  Hero,
-  Navbar,
-  Tech,
-  Works,
-  StarsCanvas,
-  Footer,
-  ExpTitle,
-} from "./components";
+import ScrollExperience from "./components/ScrollExperience";
+import Navbar from "./components/Navbar";
 
 const App = () => {
   return (
-    <BrowserRouter>
-      <div className="relative z-0 bg-primary">
-        <div className="bg-hero-pattern bg-cover bg-no-repeat bg-center">
-          <Navbar />
-          <Hero />
-        </div>
-        <About />
-        <ExpTitle />
-        <Experience />
-        <Tech />
-        <Works />
-        {/* <Feedbacks/> */}
-        <div className="relative z-0">
-          <Footer />
-          <Contact />
-          <StarsCanvas />
-        </div>
-      </div>
-    </BrowserRouter>
+    <div className="relative w-full h-screen">
+      <Navbar />
+      <ScrollExperience />
+    </div>
   );
 };
 
