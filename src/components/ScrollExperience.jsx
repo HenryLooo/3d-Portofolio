@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { Canvas } from "@react-three/fiber";
 import { ScrollControls, Scroll, Stars, Preload } from "@react-three/drei";
+import { EffectComposer, Bloom, Vignette } from "@react-three/postprocessing";
 import CameraRig from "./CameraRig";
 import {
   HeroScene,
@@ -39,6 +40,15 @@ export default function ScrollExperience() {
           </Scroll>
         </ScrollControls>
       </Suspense>
+
+      <EffectComposer>
+        <Bloom
+          luminanceThreshold={0.6}
+          luminanceSmoothing={0.9}
+          intensity={0.5}
+        />
+        <Vignette eskil={false} offset={0.1} darkness={0.8} />
+      </EffectComposer>
 
       <Preload all />
     </Canvas>
