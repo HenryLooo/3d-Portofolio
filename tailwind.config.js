@@ -5,15 +5,20 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        primary: "#050816",
-        secondary: "#aaa6c3",
-        tertiary: "#151030",
-        "black-100": "#100d25",
-        "black-200": "#090325",
-        "white-100": "#f3f3f3",
+        primary: "#0a0a1a",
+        secondary: "#c0bdd9",
+        tertiary: "#12122a",
+        "black-100": "#0d0d20",
+        "black-200": "#07071a",
+        "white-100": "#eef0f6",
+        accent: "#00d4ff",
+        "accent-magenta": "#ff3cac",
+        "accent-blue": "#2b86c5",
+        "glow": "#00d4ff",
       },
       boxShadow: {
-        card: "0px 35px 120px -15px #211e35",
+        card: "0px 35px 120px -15px rgba(0, 212, 255, 0.15)",
+        glow: "0 0 20px rgba(0, 212, 255, 0.3), 0 0 60px rgba(0, 212, 255, 0.1)",
       },
       screens: {
         xs: "450px",
