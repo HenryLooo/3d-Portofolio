@@ -3,7 +3,7 @@ import { useFrame } from "@react-three/fiber";
 import { useGLTF, Html } from "@react-three/drei";
 import emailjs from "@emailjs/browser";
 
-export default function ContactScene() {
+export default function ContactScene({ isMobile }) {
   const { scene } = useGLTF("./planet/scene.gltf");
   const planetRef = useRef();
   const formRef = useRef();
@@ -51,17 +51,18 @@ export default function ContactScene() {
 
   return (
     <group position={[0, 0, -110]}>
-      <group ref={planetRef} position={[6, 0, 0]}>
-        <primitive object={scene} scale={2.5} />
+      <group ref={planetRef} position={isMobile ? [0, -4, -3] : [6, 0, 0]}>
+        <primitive object={scene} scale={isMobile ? 1.5 : 2.5} />
       </group>
 
       <pointLight position={[6, 3, 3]} intensity={2} color="#00d4ff" distance={20} />
       <pointLight position={[-3, 2, 0]} intensity={1} color="#ff3cac" distance={15} />
 
       <Html
-        position={[-4, 2, 0]}
+        position={isMobile ? [0, 2, 0] : [-4, 2, 0]}
+        center={isMobile}
         className="pointer-events-auto select-none"
-        style={{ width: "420px" }}
+        style={{ width: isMobile ? "320px" : "420px" }}
       >
         <div className="glass rounded-2xl p-8">
           <p className="text-sm tracking-[0.3em] uppercase text-cyan-400 mb-2">Get In Touch</p>

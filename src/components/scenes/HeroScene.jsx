@@ -3,7 +3,7 @@ import { useFrame } from "@react-three/fiber";
 import { useGLTF, Html, useScroll } from "@react-three/drei";
 import * as THREE from "three";
 
-export default function HeroScene() {
+export default function HeroScene({ isMobile }) {
   const { scene, animations } = useGLTF("./plane/scene.gltf");
   const mixerRef = useRef();
   const planeRef = useRef();
@@ -32,8 +32,8 @@ export default function HeroScene() {
       <group ref={planeRef}>
         <primitive
           object={scene}
-          scale={1}
-          position={[3, -2, -3]}
+          scale={isMobile ? 0.6 : 1}
+          position={isMobile ? [1, -2, -2] : [3, -2, -3]}
           rotation={[-0.01, -24.9, -0.1]}
         />
       </group>
@@ -50,21 +50,21 @@ export default function HeroScene() {
 
       <Html
         center
-        position={[-3, 3, 0]}
+        position={isMobile ? [0, 4, 0] : [-3, 3, 0]}
         className="pointer-events-none select-none"
-        style={{ width: "600px" }}
+        style={{ width: isMobile ? "340px" : "600px" }}
       >
-        <div className="text-white">
+        <div className={`text-white ${isMobile ? "text-center" : ""}`}>
           <p className="text-sm tracking-[0.3em] uppercase text-cyan-400 mb-2">
             Portfolio 2026
           </p>
-          <h1 className="text-7xl font-bold leading-tight">
+          <h1 className={`${isMobile ? "text-4xl" : "text-7xl"} font-bold leading-tight`}>
             Hi, I'm{" "}
             <span className="bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">
               Henry Liu
             </span>
           </h1>
-          <p className="text-xl text-gray-400 mt-4 max-w-md">
+          <p className={`${isMobile ? "text-base" : "text-xl"} text-gray-400 mt-4 max-w-md`}>
             Game Programmer · Front End Developer · Artist
           </p>
           <div className="mt-8 flex items-center gap-2 text-gray-500 text-sm animate-bounce">

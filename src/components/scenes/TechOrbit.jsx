@@ -26,7 +26,7 @@ function TechIcon({ icon, name, angle, radius = 6, speed = 0.15 }) {
   );
 }
 
-export default function TechOrbit({ technologies, position = [0, 0, 0] }) {
+export default function TechOrbit({ technologies, position = [0, 0, 0], radius = 6 }) {
   const groupRef = useRef();
   const angleStep = (Math.PI * 2) / technologies.length;
 
@@ -37,7 +37,7 @@ export default function TechOrbit({ technologies, position = [0, 0, 0] }) {
   return (
     <group ref={groupRef} position={position}>
       <mesh rotation={[Math.PI / 2, 0, 0]}>
-        <ringGeometry args={[5.8, 6.2, 64]} />
+        <ringGeometry args={[radius - 0.2, radius + 0.2, 64]} />
         <meshBasicMaterial color="#00d4ff" transparent opacity={0.15} side={THREE.DoubleSide} />
       </mesh>
 
@@ -47,6 +47,7 @@ export default function TechOrbit({ technologies, position = [0, 0, 0] }) {
           icon={tech.icon}
           name={tech.name}
           angle={angleStep * i}
+          radius={radius}
         />
       ))}
     </group>
