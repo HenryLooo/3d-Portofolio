@@ -53,6 +53,8 @@ import enrichment from "./enrichment.jpg";
 import horizons from "./horizons.png";
 import ascension from "./ascension.png"
 import jaywalky from "./jaywalky.png"
+import tanyaemas from "./tanyamas.png"
+import threshold from "./threshold.png"
 
 export {
   logo,
@@ -104,5 +106,7 @@ export {
   starpixel,
   happy5,
   ascension,
-  jaywalky
+  jaywalky,
+  tanyaemas,
+  threshold
 };

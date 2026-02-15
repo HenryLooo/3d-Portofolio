@@ -32,6 +32,8 @@ import {
   starpixel,
   happy5,
   jaywalky,
+  tanyaemas,
+  threshold,
 } from "../assets";
 
 export const navLinks = [
@@ -402,8 +404,54 @@ const projects = [
         color: "blue-text-gradient",
       },
     ],
-    image:  jaywalky,
+    image: jaywalky,
     source_code_link: "https://jaywalky-streety.vercel.app",
+  },
+  {
+    name: "Tanya Emas",
+    description:
+      "A gold shop sales funnel, made using react, tailwind, and typescript, with live api data from a gold price api. Features a dynamic price calculator, and live gold price updates.",
+    tags: [
+      {
+        name: "React",
+        color: "blue-text-gradient",
+      },
+      {
+        name: "Tailwind",
+        color: "green-text-gradient",
+      },
+      {
+        name: "TS",
+        color: "orange-text-gradient",
+      },
+    ],
+    image: tanyaemas,
+    source_code_link: "https://tanyamas.vercel.app",
+  },
+  {
+    name: "The Threshold",
+    description:
+      "A story telling game website, made using react, tailwind, typescript, and react three fiber, featuring 3D scenes and interactive elements to enhance the narrative experience.",
+    tags: [
+      {
+        name: "React",
+        color: "blue-text-gradient",
+      },
+      {
+        name: "Tailwind",
+        color: "green-text-gradient",
+      },
+      {
+        name: "TS",
+        color: "orange-text-gradient",
+      },
+      {
+        name: "3JS/R3F",
+        color: "blue-text-gradient",
+      },
+    ],
+    image: threshold,
+    source_code_link: "https://the-threshold.vercel.app",
   },
 ];
 

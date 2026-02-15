@@ -1,20 +1,21 @@
 import { useRef } from "react";
 import { useFrame } from "@react-three/fiber";
-import { Html, useScroll } from "@react-three/drei";
 import * as THREE from "three";
 import { projects } from "../../constants/constants";
+import { scrollState } from "../../stores/scrollStore";
 
-function ProjectPanel({ project, position, rotation, index }) {
+function ProjectPanel({ position, rotation, index }) {
   const ref = useRef();
-  const scroll = useScroll();
 
   useFrame(() => {
-    const progress = scroll.offset;
-    const cardTarget = 0.60 + (index / projects.length) * 0.20;
+    const progress = scrollState.offset;
+    const cardTarget = 0.62 + (index / projects.length) * 0.16;
     const dist = Math.abs(progress - cardTarget);
     const active = dist < 0.04;
     const scale = active ? 1.1 : 1.0;
-    ref.current.scale.lerp(new THREE.Vector3(scale, scale, scale), 0.1);
+    if (ref.current) {
+      ref.current.scale.lerp(new THREE.Vector3(scale, scale, scale), 0.1);
+    }
   });
 
   return (
@@ -33,32 +34,6 @@ function ProjectPanel({ project, position, rotation, index }) {
         <planeGeometry args={[4.1, 3.1]} />
         <meshBasicMaterial color="#00d4ff" transparent opacity={0.1} side={THREE.DoubleSide} />
       </mesh>
-
-      <Html
-        position={[0, 0, 0.01]}
-        center
-        className="pointer-events-auto select-none"
-        style={{ width: "320px" }}
-        distanceFactor={5}
-      >
-        <div className="glass rounded-xl p-5 cursor-pointer hover:border-cyan-400/50 transition-all"
-             onClick={() => window.open(project.source_code_link, "_blank")}>
-          <img
-            src={project.image}
-            alt={project.name}
-            className="w-full h-36 object-cover rounded-lg mb-3"
-          />
-          <h3 className="text-white font-bold text-lg">{project.name}</h3>
-          <p className="text-gray-400 text-sm mt-1 line-clamp-2">{project.description}</p>
-          <div className="mt-3 flex flex-wrap gap-2">
-            {project.tags.map((tag) => (
-              <span key={tag.name} className="text-xs text-cyan-400 bg-cyan-400/10 px-2 py-0.5 rounded-full">
-                {tag.name}
-              </span>
-            ))}
-          </div>
-        </div>
-      </Html>
     </group>
   );
 }
@@ -79,24 +54,11 @@ export default function WorksScene() {
 
   return (
     <group position={[0, 2, 0]}>
-      <Html
-        position={[0, 5, -80]}
-        center
-        className="pointer-events-none select-none"
-        style={{ width: "400px" }}
-      >
-        <div className="text-white text-center">
-          <p className="text-sm tracking-[0.3em] uppercase text-cyan-400 mb-2">My Work</p>
-          <h2 className="text-4xl font-bold">Projects</h2>
-        </div>
-      </Html>
-
       <pointLight position={[0, 5, -80]} intensity={3} color="#00d4ff" distance={25} />
 
       {projects.map((project, i) => (
         <ProjectPanel
           key={project.name}
-          project={project}
           position={panels[i].position}
           rotation={panels[i].rotation}
           index={i}

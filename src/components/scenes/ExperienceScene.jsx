@@ -1,16 +1,15 @@
 import { useRef, useMemo } from "react";
 import { useFrame } from "@react-three/fiber";
-import { Html, useScroll } from "@react-three/drei";
 import * as THREE from "three";
 import { experiences } from "../../constants/constants";
+import { scrollState } from "../../stores/scrollStore";
 
-function TimelineNode({ experience, position, index }) {
+function TimelineNode({ position, index }) {
   const ref = useRef();
-  const scroll = useScroll();
 
   useFrame(() => {
-    const progress = scroll.offset;
-    const nodeTarget = 0.40 + (index / experiences.length) * 0.15;
+    const progress = scrollState.offset;
+    const nodeTarget = 0.42 + (index / experiences.length) * 0.16;
     const dist = Math.abs(progress - nodeTarget);
     const glow = Math.max(0, 1 - dist * 10);
     if (ref.current) {
@@ -32,32 +31,6 @@ function TimelineNode({ experience, position, index }) {
         />
       </mesh>
       <pointLight position={[0, 0, 0]} intensity={1} color="#00d4ff" distance={5} />
-
-      <Html
-        position={[2, 0.5, 0]}
-        className="pointer-events-none select-none"
-        style={{ width: "350px" }}
-        distanceFactor={8}
-      >
-        <div className="glass rounded-xl p-4">
-          <div className="flex items-center gap-3 mb-2">
-            <img
-              src={experience.icon}
-              alt={experience.company_name}
-              className="w-8 h-8 rounded-full bg-white p-1"
-            />
-            <div>
-              <h3 className="text-white font-semibold text-sm">{experience.title}</h3>
-              <p className="text-cyan-400 text-xs">{experience.company_name} · {experience.date}</p>
-            </div>
-          </div>
-          <ul className="text-gray-400 text-xs space-y-1 mt-2">
-            {experience.points.slice(0, 2).map((p, i) => (
-              <li key={i}>• {p}</li>
-            ))}
-          </ul>
-        </div>
-      </Html>
     </group>
   );
 }
@@ -91,25 +64,11 @@ export default function ExperienceScene() {
 
   return (
     <group position={[0, 8, 0]}>
-      <Html
-        position={[-5, 2, -48]}
-        className="pointer-events-none select-none"
-        style={{ width: "300px" }}
-      >
-        <div className="text-white">
-          <p className="text-sm tracking-[0.3em] uppercase text-cyan-400 mb-2">
-            Where I've Been
-          </p>
-          <h2 className="text-4xl font-bold">Experience</h2>
-        </div>
-      </Html>
-
       <TimelinePath nodes={nodePositions} />
 
-      {experiences.map((exp, i) => (
+      {experiences.map((_, i) => (
         <TimelineNode
           key={i}
-          experience={exp}
           position={nodePositions[i]}
           index={i}
         />
